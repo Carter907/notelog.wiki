@@ -1,11 +1,11 @@
-**Core Principles:**
+## Core Principles
 
 1.  **Keywords for Common Assertions:** Use English-like keywords (e.g., `IS_A`, `HAS`, `DEFINE`, `RELATION`) to introduce the type of fact.
 2.  **Infix for Binary Relations:** For very common relationships like type assignment (`IS_A`) and properties (`HAS`), use a more natural `Subject KEYWORD Value` structure.
 3.  **Predicate Style for Complex Relations:** Keep a `RELATION Name(Arg1, Arg2, ...)` style for less common or more complex relationships.
 4.  **Clear Metadata:** Use a distinct marker and structure for metadata.
 
-**Proposed Syntax Structures:**
+## Proposed Syntax Structures
 
 1.  **Type / Classification:**
     `Subject IS_A Type.`
@@ -49,21 +49,21 @@
     * *Example:* `ACTION user_admin DID 'Disabled account' ON user_jane AT '2025-05-04T11:22:33Z'.`
     * *Example:* `ACTION deployment_script DID 'Deployed version 3.1' AT '2025-05-05T10:00:00Z'.`
 
-**Metadata Syntax:**
+## Metadata Syntax
 
 Append metadata to any assertion using `:: META { key: value, key2: value2, ... }`.
 
 * **Keys:** Use atoms (e.g., `source`, `date`, `tags`, `confidence`, `author`, `reference_id`, `project`).
 * **Values:** Use strings (`'...'` or `"`), numbers, atoms, timestamps (`'YYYY-MM-DDTHH:MM:SSZ'`), or lists (`[...]`).
 
-**Argument Conventions (Remain Similar):**
+## Argument Conventions
 
 * **Identifiers (Subjects, Objects, Types, Attributes, Agents, etc.):** Prefer `lowercase_with_underscores`. Use `'Single quotes'` if spaces or special characters are needed.
 * **Values (Strings, Definitions, Descriptions):** Use `'Single quotes'` or `"Double quotes"`.
 * **Values (Numeric):** Standard numbers (`123`, `-45.6`, `1.6e-19`).
 * **Keywords:** `IS_A`, `HAS`, `DEFINE`, `AS`, `RELATION`, `CAUSE`, `LEADS_TO`, `PART`, `IS_PART_OF`, `EVENT`, `ACTION`, `DID`, `ON`, `AT`, `META`. (Typically uppercase for clarity).
 
-**Example Notes using the Revised Syntax:**
+## Example Notes
 
 ```pseudocode
 // Today's Date Context (Optional note to self)
@@ -97,7 +97,7 @@ RELATION follows_up(bob, 'Draft syntax guide by EOW'). // Simple task assignment
 EVENT 'Submitted expense report Q1' AT '2025-05-05T15:30:00Z' :: META { system: 'FinancePortal', reference_id: 'EXP-98765' }.
 ```
 
-**Advantages of this Revision:**
+## Advantages
 
 * **Improved Readability:** Keywords and infix notation make common assertions feel more natural.
 * **Clear Structure:** Still follows a `Subject -> Verb/Relationship -> Object/Value` pattern.
